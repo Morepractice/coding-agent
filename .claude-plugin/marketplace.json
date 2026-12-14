@@ -1,0 +1,31 @@
+{
+  "name": "coding-agent-marketplace",
+  "id": "coding-agent-marketplace",
+  "owner": {
+    "name": "Morepractice"
+  },
+  "metadata": {
+    "description": "Karpathy 精简编码护栏 + Superpowers 中文按需工作流（适配 Antigravity / Claude Code / Cursor / Codex）",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "coding-agent",
+      "source": "./",
+      "description": "修剪版 Karpathy 全局编码护栏 + L1/L2/L3 复杂度路由 + Java/Vue 版本对齐规范 + superpowers-zh 按需技能集",
+      "version": "1.0.0",
+      "author": {
+        "name": "Morepractice"
+      },
+      "keywords": [
+        "karpathy",
+        "superpowers",
+        "workflow",
+        "java",
+        "springboot",
+        "vue"
+      ],
+      "category": "workflow"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "coding-agent",
+  "description": "修剪版 Karpathy 全局编码护栏 + 任务复杂度路由 + Java/SpringBoot/MyBatis-Plus/Maven/JS/Vue 版本对齐规范 + superpowers-zh 按需工作流",
+  "version": "1.0.0",
+  "author": {
+    "name": "Morepractice",
+    "url": "https://github.com/Morepractice"
+  },
+  "homepage": "https://github.com/Morepractice/coding-agent",
+  "repository": "https://github.com/Morepractice/coding-agent",
+  "license": "MIT",
+  "keywords": [
+    "karpathy",
+    "superpowers",
+    "guidelines",
+    "workflow",
+    "java",
+    "springboot",
+    "vue"
+  ],
+  "skills": "./skills/"
+}
