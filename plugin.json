@@ -2,7 +2,7 @@
   "name": "coding-agent",
   "displayName": "Coding Agent (Karpathy + Superpowers 中文工作流)",
   "description": "修剪版 Karpathy 全局编码护栏 + L1/L2/L3 任务复杂度路由 + Java/SpringBoot/MyBatis-Plus/Maven/JS/Vue 版本对齐规范 + superpowers-zh 按需工程工作流。",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Morepractice",
     "url": "https://github.com/Morepractice"

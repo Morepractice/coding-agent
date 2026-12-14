@@ -1,0 +1,25 @@
+{
+  "name": "coding-agent",
+  "displayName": "Coding Agent (Karpathy + Superpowers 中文工作流)",
+  "version": "1.1.0",
+  "description": "Trimmed Karpathy guidelines, L1/L2/L3 task routing and on-demand superpowers-zh workflow skills, with always-on rules injected at session start.",
+  "descriptionZh": "修剪版 Karpathy 全局编码护栏 + L1/L2/L3 任务复杂度路由 + Java/SpringBoot/MyBatis-Plus/Maven/JS/Vue 版本对齐规范 + superpowers-zh 按需工程工作流；会话启动时自动注入常驻规则。",
+  "author": {
+    "name": "Morepractice",
+    "url": "https://github.com/Morepractice"
+  },
+  "homepage": "https://github.com/Morepractice/coding-agent",
+  "repository": "https://github.com/Morepractice/coding-agent",
+  "license": "MIT",
+  "keywords": [
+    "qoder-plugin",
+    "karpathy",
+    "superpowers",
+    "workflow",
+    "java",
+    "springboot",
+    "vue"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json"
+}

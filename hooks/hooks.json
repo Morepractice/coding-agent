@@ -1,0 +1,17 @@
+{
+  "description": "coding-agent: inject the always-on rules from AGENTS.md at session start",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${QODER_PLUGIN_ROOT}/hooks/inject-rules.sh\"",
+            "name": "coding-agent-inject-rules",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

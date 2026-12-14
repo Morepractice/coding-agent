@@ -31,10 +31,12 @@
   3. **`executing-plans`** / **`subagent-driven-development`**：分步实施并逐步验证；
   4. **`verification-before-completion`**：必须附带最新实测命令输出才可宣告完成。
 
-### 路由优先级与 Antigravity 适配
+### 路由优先级与各工具适配
 - **优先级**：一旦判定进入 L2/L3 工作流，设计、规划、TDD 与验证流程**优先遵循对应 Skill 的步骤**（不以“简洁优先”为由跳过规划或测试）；但具体落笔改代码时，**仍严格遵守第 2 节“精准修改”**。
 - **中文扩展技能**：`chinese-code-review`、`chinese-commit-conventions`、`chinese-documentation`、`chinese-git-workflow` **仅在用户显式点名或明确要求对应任务时加载**，不主动触发。
-- **Antigravity 工具映射**：分派子智能体时使用 `invoke_subagent`（全能力 `self`，只读调研 `research`）；跟踪多步任务使用步骤清单或 Task Artifact（`manage_task` 仅用于管理后台进程，不用于待办事项）。
+- **工具映射（按当前所用工具执行对应条目）**：
+  - **Antigravity**：分派子智能体时使用 `invoke_subagent`（全能力 `self`，只读调研 `research`）；跟踪多步任务使用步骤清单或 Task Artifact（`manage_task` 仅用于管理后台进程，不用于待办事项）。
+  - **Qoder**：分派子智能体时使用 `Agent` 工具（只读调研用 `Explore`，实现类任务用 `general-purpose`）；计划模式下将计划写入计划文件并通过 `ExitPlanMode` 请求确认；按需技能通过 `Skill` 工具加载。
 
 ---
 
