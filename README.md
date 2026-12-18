@@ -21,13 +21,18 @@ coding-agent/
 │   │   ├── antigravity.md           # Antigravity 工具/模型/路径完整适配对照表
 │   │   └── claude-code.md           # Claude Code 适配对照表（源自上游）
 │   └── guide/                       # pstack 官方 10 篇进阶指南（01-setup ~ 10-recipes）
-├── AGENTS.md                        # 通用规则入口（Antigravity 工作区 / Codex / OpenCode）
+├── AGENTS.md                        # 通用规则入口（Antigravity 工作区 / Codex / OpenCode；Qoder 插件经 Hook 注入）
 ├── CLAUDE.md                        # Claude Code 规则入口
 ├── .claude-plugin/
 │   ├── plugin.json                  # Claude Code 插件清单
 │   └── marketplace.json             # Claude Code 插件市场清单
 ├── .cursor/
 │   └── rules/coding-agent.mdc       # Cursor 常驻规则（alwaysApply: true）
+├── .qoder-plugin/
+│   └── plugin.json                  # Qoder 原生插件清单
+├── hooks/
+│   ├── hooks.json                   # Qoder SessionStart Hook：会话启动注入 AGENTS.md
+│   └── inject-rules.sh              # Hook 脚本
 ├── assets/logo.png
 └── LICENSE                          # MIT
 ```
@@ -80,6 +85,59 @@ npx skills add Morepractice/coding-agent
 ### 5. Cursor
 
 将 `.cursor/rules/coding-agent.mdc` 复制到项目 `.cursor/rules/`，并按需复制 `skills/` 与 `agents/`。
+
+### 6. Qoder（插件：常驻规则 + 按需技能）
+
+Qoder 原生插件清单为 `.qoder-plugin/plugin.json`。安装后 60 个技能按需加载，仓库根 `AGENTS.md` 由 `hooks/hooks.json` 注册的 SessionStart hook 在每次会话启动时自动注入为常驻规则，无需手动复制规则文件（规则始终读取插件内的 `AGENTS.md`，改一处即生效）。Hook 在 Qoder 中统一通过 bash 执行，Windows 需已安装 Git Bash；Hook 配置变更后需重启 Qoder 才生效。
+
+**方式 A：ZIP 导入（推荐）**
+
+将仓库根目录打包为 ZIP（ZIP 根目录须直接包含 `.qoder-plugin/plugin.json`，不含 `.git`）：
+```bash
+# macOS / Linux
+git clone https://github.com/Morepractice/coding-agent.git
+cd coding-agent
+zip -r ../coding-agent.zip . -x ".git/*" -x ".DS_Store" -x "__MACOSX/*"
+```
+```bash
+# Windows（Git Bash）
+git clone https://github.com/Morepractice/coding-agent.git
+cd coding-agent
+shopt -s dotglob
+/c/Windows/System32/tar.exe -a -c -f ../coding-agent.zip --exclude=.git --exclude=.claude-plugin --exclude=.cursor *
+```
+> Windows 注意：不要用 PowerShell 的 `Compress-Archive` 打包——它默认不包含 `.qoder-plugin` 等隐藏目录；且压缩包内路径不能带 `./` 前缀，否则导入会报 `EXTENSION_PACKAGE_PATH_INVALID`。
+
+在 Qoder 的插件管理界面导入该 ZIP 并启用，然后重启 Qoder。
+
+**方式 B：手动注册**
+
+```bash
+# macOS / Linux
+git clone https://github.com/Morepractice/coding-agent.git ~/.qoder/plugins/cache/local/coding-agent/1.1.0
+```
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/Morepractice/coding-agent.git "$HOME\.qoder\plugins\cache\local\coding-agent\1.1.0"
+```
+
+在 `~/.qoder/plugins/installed_plugins_v2.json` 的 `plugins` 中合并追加（保留已有条目）：
+```json
+{
+  "version": 2,
+  "plugins": {
+    "coding-agent@local": [
+      {
+        "scope": "user",
+        "installPath": "<用户主目录>/.qoder/plugins/cache/local/coding-agent/1.1.0",
+        "version": "1.1.0"
+      }
+    ]
+  }
+}
+```
+
+在 `~/.qoder/settings.json` 的 `enabledPlugins` 中合并追加 `"coding-agent@local": true`，然后重启 Qoder。
 
 ---
 
