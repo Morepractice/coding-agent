@@ -5,21 +5,22 @@
     "name": "Morepractice"
   },
   "metadata": {
-    "description": "Karpathy 精简编码护栏 + Superpowers 中文按需工作流（适配 Antigravity / Claude Code / Cursor / Codex）",
-    "version": "1.0.0"
+    "description": "pstack 全套工程技能与子智能体 + 个人 Karpathy 全局编码规范（适配 Antigravity / Gemini CLI / Claude Code / Cursor / Codex）",
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "coding-agent",
       "source": "./",
-      "description": "修剪版 Karpathy 全局编码护栏 + L1/L2/L3 复杂度路由 + Java/Vue 版本对齐规范 + superpowers-zh 按需技能集",
-      "version": "1.0.0",
+      "description": "pstack（2 个子智能体 + 60 个技能）+ Karpathy 精简护栏 + Java/Vue 版本红线",
+      "version": "2.0.0",
       "author": {
         "name": "Morepractice"
       },
       "keywords": [
+        "pstack",
+        "poteto-mode",
         "karpathy",
-        "superpowers",
         "workflow",
         "java",
         "springboot",

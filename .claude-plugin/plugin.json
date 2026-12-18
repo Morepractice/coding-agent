@@ -1,7 +1,7 @@
 {
   "name": "coding-agent",
-  "description": "修剪版 Karpathy 全局编码护栏 + 任务复杂度路由 + Java/SpringBoot/MyBatis-Plus/Maven/JS/Vue 版本对齐规范 + superpowers-zh 按需工作流",
-  "version": "1.1.0",
+  "description": "整合 pstack（2 个自定义子智能体 + 60 个工程技能）与个人全局规范（Karpathy 护栏 + L1/L2/L3 复杂度路由 + Java/SpringBoot/MyBatis-Plus/Maven/JS/Vue 版本对齐红线）",
+  "version": "2.0.0",
   "author": {
     "name": "Morepractice",
     "url": "https://github.com/Morepractice"
@@ -10,10 +10,12 @@
   "repository": "https://github.com/Morepractice/coding-agent",
   "license": "MIT",
   "keywords": [
+    "pstack",
+    "poteto-mode",
     "karpathy",
-    "superpowers",
-    "guidelines",
-    "workflow",
+    "antigravity",
+    "skills",
+    "subagents",
     "java",
     "springboot",
     "vue"
